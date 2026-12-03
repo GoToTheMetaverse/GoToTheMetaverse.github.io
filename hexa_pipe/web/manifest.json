@@ -1,0 +1,35 @@
+{
+    "name": "Hexa Pipe Game",
+    "short_name": "Hexa Pipe",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#14182B",
+    "theme_color": "#14182B",
+    "description": "Hexa Pipe Game - 육각 파이프 연결",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
