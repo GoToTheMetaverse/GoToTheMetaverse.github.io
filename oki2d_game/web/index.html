@@ -60,6 +60,20 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    // 폰(안드로이드 크롬 등)에서 처음 터치하면 전체 화면 + 가로 고정.
+    // 브라우저가 사용자 터치 안에서만 허락하므로 첫 터치 때 요청한다. 지원 안 하면 조용히 넘어감.
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch') return;
+      var el = document.documentElement;
+      if (document.fullscreenElement || !el.requestFullscreen) return;
+      el.requestFullscreen({ navigationUI: 'hide' }).then(function () {
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock('landscape').catch(function () {});
+        }
+      }).catch(function () {});
+    }, { capture: true });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
