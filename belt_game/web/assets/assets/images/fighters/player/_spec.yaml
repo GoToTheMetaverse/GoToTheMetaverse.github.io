@@ -1,0 +1,556 @@
+# assets\images\fighters/player/_spec.yaml
+# player 애니메이션·히트박스 설정. 게임은 이 파일의 값으로만 동작한다 (코드에 기본값 없음).
+#
+# 키 = 애니메이션 이름 (자세 이름. punch_a, kick, idle ...)
+#   이 캐릭터가 쓰는 자세는 전부 적어야 한다: idle walk jump_start jump_rise jump_fall
+#   hurt knockdown get_up lying punch_ready punch_a punch_b uppercut kick back_kick
+#   sweep dodge service
+#   빠진 자세는 그림이 안 나오고, 빠진 공격은 바로 끝나며 맞지 않는다 (콘솔에 경고).
+#
+# ani_frames = 재생할 이미지 이름 목록 (필수). 위에서부터 한 장씩 재생.
+#   순서를 바꾸거나, 같은 이미지를 여러 번 쓰거나, 장 수를 줄여도 된다.
+#   frames 의 번호는 "이 목록에서 몇 번째"(0 부터)다.
+#   없는 이미지 이름은 건너뛴다.
+#   F3 화면의 [kick_7] 처럼 대괄호 안이 지금 보이는 이미지 이름이다.
+#
+# ani_time = ani_frames 를 처음부터 끝까지 한 번 재생하는 시간 (초). 작을수록 빠르다.
+#   2장 이상이면 필수 (1장이면 필요 없음).
+#   idle / walk : 한 바퀴 시간 (계속 반복)
+#   공격        : 공격 전체 시간 (player 는 공격 속도 스킬 없는 x1.0 기준, 실제 초).
+#                 판정은 frames 의 장에 맞춰 켜지고 꺼진다.
+#   그 밖       : 한 번 재생하고 마지막 장에서 멈춘다. 상태가 끝나는 시점
+#                 (맞고 굳는 시간, 누워 있는 시간, 땅에 닿는 순간 등)은 바뀌지 않는다
+#                 → 상태가 먼저 끝나면 뒤쪽 장은 안 보인다.
+#
+# scale = 그림 크기 배율 (없으면 1). 그림 속 캐릭터 크기가 다른 자세와 다를 때 맞춘다.
+#   발 밑을 기준으로 줄이고 키운다. 그림만 바뀌고 판정·몸 크기는 그대로.
+#   기준: 서 있는 캐릭터 키(발 밑 ~ 머리 꼭대기)가 약 180px (idle_0).
+#   예) 서 있는 장의 키가 214px 이면 180 / 214 = 0.84
+#
+# hitbox = 공격 판정 (공격 자세에만, 필수). 쓰지 않는 공격 자세에는 없어도 된다.
+#   단위 = 게임 좌표. 이미지 픽셀로는 2배 (offset 8 = 이미지에서 16 px).
+#   기준 = 발 밑 중심. 가로는 캐릭터가 바라보는 쪽이 + 방향.
+#   offset = 몸 중심에서 앞으로 이만큼 떨어진 곳부터 판정
+#   range  = 판정 길이 (offset ~ offset+range 구간)
+#   depth  = 위아래 라인 차이가 이 이하여야 맞는다
+#   bottom / top = 판정 높이 구간. 발 밑에서 위로 bottom ~ top 사이에 판정이 있다.
+#            상대 몸(발 밑 ~ 키 90, 이미지 180 px)과 이 구간이 겹쳐야 맞는다.
+#            주먹이면 가슴께(50 ~ 75), 낮은 발차기면 0 ~ 25 처럼 그림 속 손발 높이에 맞춘다.
+#            점프한 상대는 몸이 떠 있으니 구간보다 높이 뜨면 맞지 않는다.
+#   height = (bottom / top 이 없을 때만) 높이(점프) 차이가 이 이하여야 맞는다
+#   start_frame / end_frame = 판정이 켜지는 장 ~ 꺼지는 장 (둘 다 포함, ani_frames 의 0 번부터).
+#       start_frame: 4
+#       end_frame: 5
+#     한 동작에서 여러 번 때리려면 next 로 공격을 나눠 적는다 (예: kick_double → kick_double_step_2).
+#     F3 화면에 "punch_a f지금장/마지막장 hit 4-5" 처럼 표시된다.
+#
+# ── 기술 (레벨업 창·기술 설정 창에 보이는 것) ──
+# name 이 있는 항목은 기술이다. 그 애니메이션을 쓰는 기술의 이름·설명·아이콘.
+#   name      = 기술 이름 (punch_a 는 기본 공격: 처음에 시작 칸의 "방향 없이" 에 장착돼 있다)
+#   desc      = 레벨업 창에 나오는 설명
+#   icon      = 아이콘으로 쓸 그림 (이 폴더의 이미지 이름, .png 빼고)
+#   icon_crop = 아이콘으로 보여 줄 부분 [x, y, size] — 모두 그림 크기의 % (그림 px 크기는 몰라도 된다).
+#               x, y = 보여 줄 부분의 중심 (가로·세로 %. 왼쪽 위 0, 오른쪽 아래 100)
+#               size = 중심에서 가장자리까지 거리 (가로·세로 각각의 %)
+#               [50, 50, 50] = 그림 전체 / [50, 50, 25] = 가운데 절반 / [60, 30, 30] = 오른쪽 위로 확대
+#               그림 밖으로 나간 부분은 잘린다. 없으면 그림 전체.
+#   command   = 끝까지 맞지 않고 재생되면 할 일 (attack 없는 자세 기술. 자세 길이 = ani_time)
+#               service_st_heal = 스태미나 100% 회복
+#   (훈련장처럼 기술을 처음부터 다 줄 때는 이 파일 순서대로 빈 칸에 놓인다)
+#   새 기술 = 애니메이션 항목에 name 과 attack 을 적으면 끝 (코드 고칠 필요 없음).
+#
+# ── 공격 효과 attack (공격 자세에만) ──
+#   damage          = 데미지
+#   knockback       = 맞은 상대가 밀려나는 속도 (없으면 60)
+#   hit_stun        = 맞은 상대가 굳는 시간 (초, 없으면 0.3)
+#   hit_stop        = 맞는 순간 화면이 멈추는 시간 (초, 타격감, 없으면 0.05)
+#   lunge           = 공격 중 앞으로 나가는 속도 (음수면 뒤로)
+#   launch          = true 면 맞은 상대가 공중에 떠서 쓰러진다
+#   launch_velocity = 띄울 때 위로 솟는 속도 (없으면 330)
+#   knockdown       = true 면 맞은 상대가 그 자리에서 넘어진다
+#   backward        = true 면 판정이 등 뒤에 생긴다 (뒤 공격)
+#   aerial          = true 면 점프 중 공격 (착지하면 끝)
+#   stamina         = 스태미나 비용 (player)
+#   stamina_on_miss = true 면 일반 공격: 미리 깎지 않고 빗나갔을 때만 깎인다.
+#   stamina_gain    = 처음 맞혔을 때 얻는 스태미나 (player, 없으면 비용의 2배)
+#   기준: 동작(장 수)이 짧을수록 비용은 적고 맞혔을 때 얻는 양은 많다.
+#
+#
+# 확인: 디버그 빌드에서 F3 (또는 일시정지 메뉴) → 히트박스가 화면에 보인다.
+#   노랑 = 판정 전, 빨강 = 판정 중, 파랑 = 몸(맞는 쪽) 너비
+#   세운 상자 = 가로 판정 구간 × 판정 높이 (bottom ~ top) / 바닥 상자 = 가로 판정 구간 × 깊이 허용
+# 고친 뒤: 데스크톱 훈련장의 "설정 다시 읽기"(F5) 또는 게임 다시 실행.
+
+punch_a: # 3단 콤보 1타 (jab)
+  name: 펀치 # 기술 이름 (name 이 있으면 기술)
+  desc: 빠르고 가벼운 기본 주먹
+  icon: punch_a_2
+  icon_crop: [60, 20, 20] # 중심 x %, y %, 크기 %
+  next: punch_a_step_2
+  attack: # 공격 효과
+    damage: 3
+    knockback: 30
+    hit_stun: 0.32
+    hit_stop: 0.05
+    lunge: 40
+    stamina: 3 # 비용 (7장 — 짧을수록 적게)
+    stamina_gain: 12 # 처음 맞혔을 때 얻는 양 (짧을수록 많이)
+    stamina_on_miss: true
+  ani_time: 0.2 # 초. 공격 전체 0.27초 × 기본 공격 속도 2배 느림
+  ani_frames:
+    - punch_a_0
+    - punch_a_1
+  hitbox:
+    offset: 8 # 몸 중심에서 앞으로 이만큼 떨어진 곳부터 판정 (이미지 16 px)
+    range: 30 # 판정 길이 → 8 ~ 38 구간 (이미지 16 ~ 76 px)
+    depth: 18 # 위아래 라인 차이가 이 이하여야 맞는다
+    bottom: 60 # 판정 높이 아래 (발 밑에서 위로) — 주먹 높이 (가슴께)
+    top: 80 # 판정 높이 위
+    start_frame: 1 # punch_a_1.png ~ punch_a_2.png 동안 판정 (punch_a_3.png 부터 꺼짐)
+    end_frame: 1
+    # (예전 추가 구간 [5, 5] — 여러 번 때리려면 next 로 나눈다)
+
+# punch_a 에 이어지는거
+punch_a_step_2:
+  attack: # 공격 효과
+    damage: 3
+    knockback: 30
+    hit_stun: 0.32
+    hit_stop: 0.05
+    lunge: 40
+    stamina: 3 # 비용 (7장 — 짧을수록 적게)
+    stamina_gain: 12 # 처음 맞혔을 때 얻는 양 (짧을수록 많이)
+    stamina_on_miss: true
+  # ani_time: 0.54 # 초. 공격 전체 0.27초 × 기본 공격 속도 2배 느림
+  ani_time: 0.6 # 초. 공격 전체 0.27초 × 기본 공격 속도 2배 느림
+  ani_frames:
+    - punch_a_2
+    - punch_a_3
+    - punch_a_4
+    - punch_a_5
+    - punch_a_6
+    - idle_0
+  hitbox:
+    offset: 8 # 몸 중심에서 앞으로 이만큼 떨어진 곳부터 판정 (이미지 16 px)
+    range: 30 # 판정 길이 → 8 ~ 38 구간 (이미지 16 ~ 76 px)
+    depth: 18 # 위아래 라인 차이가 이 이하여야 맞는다
+    bottom: 60 # 판정 높이 아래 (발 밑에서 위로) — 주먹 높이 (가슴께)
+    top: 80 # 판정 높이 위
+    start_frame: 3
+    end_frame: 3
+
+#
+punch_b: # 3단 콤보 2타 (straight), 9장
+  name: 스트레이트 # 기술 이름 (name 이 있으면 기술)
+  desc: 중간 성능의 주먹
+  icon: punch_b_4
+  icon_crop: [60, 20, 20] # 중심 x %, y %, 크기 %
+  attack: # 공격 효과
+    damage: 8
+    knockback: 40
+    hit_stun: 0.34
+    hit_stop: 0.05
+    lunge: 60
+    stamina: 4 # 비용 (9장 — 짧을수록 적게)
+    stamina_gain: 10 # 처음 맞혔을 때 얻는 양 (짧을수록 많이)
+    stamina_on_miss: true
+  # ani_time: 0.6 # 초. 공격 전체 0.30초 × 2
+  ani_time: 0.9
+  ani_frames:
+    - punch_b_0
+    - punch_b_1
+    - punch_b_2
+    - punch_b_3
+    - punch_b_4
+    - punch_b_5
+    - punch_b_6
+    - punch_b_7
+    - punch_b_8
+  hitbox:
+    offset: 23 # 몸 중심에서 앞으로 이만큼 떨어진 곳부터 판정 (이미지 16 px)
+    range: 25 # 판정 길이 → 8 ~ 42 구간 (이미지 16 ~ 84 px)
+    depth: 18 # 위아래 라인 차이가 이 이하여야 맞는다
+    bottom: 70 # 판정 높이 아래 (발 밑에서 위로) — 주먹 높이 (가슴께)
+    top: 80 # 판정 높이 위
+    start_frame: 2 # punch_b_2 ~ punch_b_3 동안 판정 (팔은 punch_b_5 까지 뻗어 있음)
+    end_frame: 3
+
+kick_double: # 빠른 발차기 두번
+  name: 2단 발차기
+  desc: 동작이 빠르다.
+  icon: kick_double_4
+  icon_crop: [60, 25, 20] # 중심 x %, y %, 크기 %
+  next: kick_double_step_2
+  attack: # 공격 효과
+    damage: 10
+    knockback: 0
+    hit_stun: 0.3
+    hit_stop: 0.09
+    lunge: 30
+    launch: false
+    stamina: 30 # 비용 (14장 — 짧을수록 적게)
+    stamina_gain: 0 # 처음 맞혔을 때 얻는 양 (짧을수록 많이)
+    stamina_on_miss: true
+  scale: 0.84 # 그림 속 캐릭터가 다른 자세보다 1.19배 커서 줄인다 (키 214px → 180px)
+  ani_time: 0.5 # 초. 0.49초 × 2
+  ani_frames:
+    - kick_double_0
+    - kick_double_1
+    - kick_double_2
+    - kick_double_3
+    - kick_double_4
+    - kick_double_5
+  hitbox:
+    offset: 30
+    range: 30
+    depth: 18
+    bottom: 55 # 판정 높이 아래 (발 밑에서 위로) — 발 높이 (허리 ~ 가슴)
+    top: 90 # 판정 높이 위
+    start_frame: 4 # 높이 참
+    end_frame: 5
+
+# kick_double 에서 자동 연결
+kick_double_step_2:
+  attack: # 공격 효과
+    damage: 20
+    knockback: 240
+    hit_stun: 0.3
+    hit_stop: 0.09
+    lunge: 30
+    launch: true
+    stamina: 0 # 비용 (14장 — 짧을수록 적게)
+    stamina_gain: 0 # 처음 맞혔을 때 얻는 양 (짧을수록 많이)
+    stamina_on_miss: true
+  scale: 0.84 # 그림 속 캐릭터가 다른 자세보다 1.19배 커서 줄인다 (키 214px → 180px)
+  ani_time: 1.6 # 초. 0.49초 × 2
+  ani_frames:
+    - kick_double_6
+    - kick_double_7
+    - kick_double_8
+    - kick_double_9
+    - kick_double_10
+    - kick_double_11
+    - kick_double_12
+    - kick_double_13
+    - kick_double_14
+    - kick_double_15
+    - kick_double_16
+    - kick_double_17
+    - kick_double_18
+    - kick_double_19
+    - kick_double_20
+    - kick_double_21
+    - kick_double_22
+    - kick_double_23
+    - kick_double_24
+    - kick_double_25
+    - kick_double_26
+    - kick_double_27
+    - kick_double_28
+    - kick_double_28
+    - kick_double_29
+    - kick_double_30
+  hitbox:
+    offset: 30
+    range: 50
+    depth: 18
+    bottom: 50 # 판정 높이 아래 (발 밑에서 위로) — 발 높이 (허리 ~ 가슴)
+    top: 80 # 판정 높이 위
+    start_frame: 10 # 직선 킥킥
+    end_frame: 11
+
+# todo punch_c 로 변경 필요
+uppercut: # 3단 콤보 3타 (메이드_강펀치_v2.mp4 → 14장)
+  name: 강펀치 # 기술 이름 (name 이 있으면 기술)
+  desc: 직선 강펀치
+  icon: uppercut_9
+  icon_crop: [70, 40, 12] # 중심 x %, y %, 크기 %
+  attack: # 공격 효과
+    damage: 14
+    knockback: 140
+    hit_stun: 0.3
+    hit_stop: 0.09
+    lunge: 30
+    launch: true
+    stamina: 7 # 비용 (14장 — 짧을수록 적게)
+    stamina_gain: 8 # 처음 맞혔을 때 얻는 양 (짧을수록 많이)
+    stamina_on_miss: true
+  # ani_time: 0.98 # 초. 0.49초 × 2
+  ani_time: 1.5 # 초. 0.49초 × 2
+  ani_frames:
+    - uppercut_0
+    - uppercut_1
+    - uppercut_2
+    - uppercut_3
+    - uppercut_4
+    - uppercut_6
+    - uppercut_7
+    - uppercut_8
+    - uppercut_9
+    - uppercut_10
+    - uppercut_11
+    - uppercut_12
+    - uppercut_13
+    - uppercut_14
+  hitbox:
+    offset: 25
+    range: 60
+    depth: 18
+    bottom: 50 # 판정 높이 아래 (발 밑에서 위로) — 올려치는 주먹 (가슴 ~ 머리 위)
+    top: 80 # 판정 높이 위
+    start_frame: 8 # 주먹이 뻗고 섬광이 터지는 uppercut_8 ~ uppercut_11 (목록 7~10번째)
+    end_frame: 11
+
+kick: # ← / → + 공격: 앞 발차기 (frontKick), 15장
+  name: 발차기 # 기술 이름 (name 이 있으면 기술)
+  desc: 멀고 빠른 발차기기
+  icon: kick_4
+  icon_crop: [63, 30, 18] # 중심 x %, y %, 크기 %
+  attack: # 공격 효과
+    damage: 14
+    knockback: 50
+    hit_stun: 0.3
+    hit_stop: 0.1
+    lunge: 50
+    launch: true
+    launch_velocity: 420
+    stamina: 22 # 비용 (15장 — 짧을수록 적게)
+    stamina_gain: 7 # 처음 맞혔을 때 얻는 양 (짧을수록 많이)
+  ani_time: 1.3 # 초. 1.0초 × 2
+  ani_frames:
+    - kick_0
+    - kick_1
+    - kick_2
+    - kick_3
+    - kick_4
+    - kick_5
+    - kick_6
+    - kick_7
+    - kick_8
+    - kick_9
+    - kick_10
+    - kick_11
+    - kick_12
+    - kick_13
+    - kick_14
+  hitbox:
+    offset: 30 # 몸 중심에서 앞으로 이만큼 떨어진 곳부터 판정 (이미지 16 px)
+    range: 38 # 판정 길이 → 8 ~ 48 구간 (이미지 16 ~ 96 px)
+    depth: 18 # 위아래 라인 차이가 이 이하여야 맞는다
+    bottom: 60 # 판정 높이 아래 (발 밑에서 위로) — 발 높이 (허리께)
+    top: 80 # 판정 높이 위
+    start_frame: 5 # kick_4 ~ kick_6 동안 판정 (kick_7 부터 꺼짐)
+    end_frame: 7
+
+get_up: # 쓰러진 뒤 일어나기 (.src_결과물/get_up.png → 5장). 공격이 아니라 hitbox 없음
+  ani_time: 0.286 # 초. 4장 ÷ 초당 14장 (일어나는 상태 자체는 0.35초)
+  ani_frames:
+    - get_up_0 # 누움
+    - get_up_1 # 상체 일으킴
+    - get_up_2 # 무릎 꿇음
+    - get_up_3 # 일어서며 자세 잡음
+    # - get_up_4 # 선 자세
+
+hurt: # 맞았을 때 움찔 (.src_결과물/hurt.png → 5장, 불꽃 포함). 공격이 아니라 hitbox 없음
+  ani_time: 0.286 # 초. 4장 ÷ 초당 14장 (맞고 굳는 시간은 공격마다 0.30~0.35초)
+  ani_frames:
+    - hurt_0 # 가슴에 맞음
+    - hurt_1 # 뒤로 젖혀짐
+    - hurt_2 # 크게 휘청
+    - hurt_3 # 몸을 웅크림
+    # - hurt_4 # 다시 자세 잡음
+
+knockdown: # 날아가 쓰러짐: 공중 부분 (메이드_쓰러짐_속도조정_v2.mp4, 4프레임마다 1장)
+  # 땅에 닿으면 lying 으로 넘어간다 → 바닥에 부딪히는 장면부터는 lying 에 있다
+  ani_time: 1.286 # 초. 18장 ÷ 초당 14장 (땅에 닿으면 lying 으로 넘어감: 띄우기 0.44~0.56초, 하단 발차기 약 0.21초)
+  ani_frames:
+    - knockdown_0
+    - knockdown_1
+    - knockdown_2
+    - knockdown_3
+    - knockdown_4
+    - knockdown_5
+    - knockdown_6
+    - knockdown_7
+    - knockdown_8
+    - knockdown_9
+    - knockdown_10
+    - knockdown_11
+    - knockdown_12
+    - knockdown_13
+    - knockdown_14
+    - knockdown_15
+    - knockdown_16
+    - knockdown_17
+
+lying: # 바닥에 부딪힌 뒤 누워 있기 (같은 영상의 뒷부분). 마지막 장에서 멈춘 채 누워 있다
+  # 쓰러진 채 패배할 때도 이 그림. 마지막 장은 get_up_0 과 같은 방향(머리 왼쪽)
+  # ani_time: 장이 2장 이상일 때만 의미 있음 (지금은 1장)
+  ani_frames:
+    - knockdown_18
+
+idle: # 서 있기. 한 바퀴(5장) 시간, 계속 반복
+  ani_time: 0.833 # 초. 5장 ÷ 초당 6장
+  ani_frames:
+    - idle_0
+    - idle_1
+    - idle_2
+    - idle_3
+    - idle_4
+
+walk: # 걷기. 한 바퀴(10장) 시간, 계속 반복
+  ani_time: 1.0 # 초. 10장 ÷ 초당 10장
+  ani_frames:
+    - walk_0
+    - walk_1
+    - walk_2
+    - walk_3
+    - walk_4
+    - walk_5
+    - walk_6
+    - walk_7
+    - walk_8
+    - walk_9
+
+back_kick: # 뒤 공격: 돌아서지 않고 등 뒤로 주먹 (maid_punch_back.mp4 → 16장)
+  name: 백 펀치 # 기술 이름 (name 이 있으면 기술)
+  desc: 뒤의 적에게 빠른 펀치를 날린다.
+  icon: back_kick_4
+  icon_crop: [37, 20, 15] # 중심 x %, y %, 크기 %
+  attack: # 공격 효과
+    damage: 10
+    knockback: 150
+    hit_stun: 0.3
+    hit_stop: 0.1
+    lunge: -40
+    launch: true
+    launch_velocity: 420
+    backward: true
+    stamina: 24 # 비용 (16장 — 짧을수록 적게)
+    stamina_gain: 6 # 처음 맞혔을 때 얻는 양 (짧을수록 많이)
+  ani_time: 1.0 # 초. 공격 전체 0.96초 × 2 (한 장 = 0.12초)
+  ani_frames:
+    - back_kick_0
+    - back_kick_1
+    - back_kick_8
+    - back_kick_2
+    - back_kick_3
+    - back_kick_4
+    - back_kick_4
+    - back_kick_5
+    - back_kick_5
+    - back_kick_6
+    - back_kick_7
+    - back_kick_2
+    - back_kick_8
+    - back_kick_8
+    - back_kick_1
+    - back_kick_1
+    - back_kick_0
+    - back_kick_0
+  hitbox:
+    offset: 35 # 등 뒤 16 ~ 64 (주먹 끝이 몸 중심에서 약 62)
+    range: 48
+    depth: 18
+    bottom: 65 # 판정 높이 아래 (발 밑에서 위로) — 주먹 높이 (가슴께)
+    top: 78 # 판정 높이 위
+    start_frame: 3 # 주먹이 뻗는 3~5번째 장 (0.36~0.72초)
+    end_frame: 5
+
+sweep: # ↓ + 공격: 하단 발차기
+  name: 하단 킥 # 기술 이름 (name 이 있으면 기술)
+  desc: 낮은 공격으로 적을 넘어트린다.
+  icon: sweep_4
+  icon_crop: [60, 60, 30] # 중심 x %, y %, 크기 %
+  attack: # 공격 효과
+    damage: 8
+    knockback: 40
+    hit_stun: 0.3
+    hit_stop: 0.07
+    knockdown: true
+    stamina: 20 # 비용 (13장 — 짧을수록 적게)
+    stamina_gain: 3 # 처음 맞혔을 때 얻는 양 (짧을수록 많이)
+  ani_time: 1.2 # 초. 공격 전체 0.54초 × 2
+  ani_frames:
+    - sweep_0
+    - sweep_1
+    - sweep_2
+    - sweep_3
+    - sweep_4
+    - sweep_5
+    - sweep_6
+    - sweep_7
+    - sweep_8
+    - sweep_9
+    - sweep_10
+    - sweep_11
+    - sweep_12
+  hitbox:
+    offset: 25
+    range: 25
+    depth: 20
+    bottom: 0 # 판정 높이 아래 (발 밑에서 위로) — 낮은 발차기 (발목 ~ 무릎)
+    top: 30 # 판정 높이 위
+    start_frame: 5
+    end_frame: 7
+
+#
+dodge: # 회피 (회피 상태 자체는 0.4초, 무적·이동 시간은 그대로)
+  ani_time: 0.4 # 초
+  ani_frames:
+    - dodge_0
+    - dodge_1
+    - dodge_2
+    - dodge_3
+    - dodge_4
+    - dodge_5
+    - dodge_6
+    - dodge_7
+    - dodge_8
+    - dodge_9
+    - dodge_10
+
+service: # 서비스 포즈 (포즈 상태 자체는 1.5초). 공격 없는 기술: 칸에 놓아 쓰고, 끝까지 안 맞으면 스태미나 가득
+  name: 준비 # 기술 이름 (name 이 있으면 기술)
+  desc: 스테미너가 회복된다.
+  icon: service_13
+  icon_crop: [38, 25, 12] # 중심 x %, y %, 크기 %
+  command: service_st_heal
+  ani_time: 1.5 # 초
+  ani_frames:
+    - service_0
+    - service_1
+    - service_2
+    - service_3
+    - service_4
+    - service_5
+    - service_6
+    - service_7
+    - service_8
+    - service_9
+    - service_10
+    - service_11
+    - service_12
+    - service_13
+    - service_14
+    - service_15
+    - service_6
+    - service_5
+    - service_4
+
+jump_start: # 점프: 땅을 박찬 직후 (0.1초)
+  ani_frames:
+    - jump_start
+
+jump_rise: # 점프: 올라가는 중
+  ani_frames:
+    - jump_rise
+
+jump_fall: # 점프: 떨어지는 중
+  ani_frames:
+    - jump_fall
+
+punch_ready: # 펀치 준비 (지금 player 공격은 모두 여러 장이라 쓰이지 않음)
+  ani_frames:
+    - punch_ready
+# 공격 속도 업 스킬 찍을때 쓴다고함

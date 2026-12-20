@@ -1,0 +1,14 @@
+{
+  "frameWidth": 140,
+  "frameHeight": 300,
+  "frameCount": 6,
+  "stepTime": 0.0723,
+  "durations": [
+    0.0334,
+    0.0667,
+    0.0667,
+    0.0334,
+    0.1001,
+    0.1335
+  ]
+}

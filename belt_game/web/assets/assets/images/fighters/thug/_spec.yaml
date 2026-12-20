@@ -1,0 +1,325 @@
+# assets\images\fighters/thug/_spec.yaml
+# thug 애니메이션·히트박스 설정. 게임은 이 파일의 값으로만 동작한다 (코드에 기본값 없음).
+#
+# 키 = 애니메이션 이름 (자세 이름. punch_a, kick, idle ...)
+#   이 캐릭터가 쓰는 자세는 전부 적어야 한다: idle walk jump_start jump_rise jump_fall
+#   hurt knockdown get_up lying punch_ready punch_a punch_b uppercut kick back_kick
+#   sweep dodge service
+#   빠진 자세는 그림이 안 나오고, 빠진 공격은 바로 끝나며 맞지 않는다 (콘솔에 경고).
+#
+# ani_frames = 재생할 이미지 이름 목록 (필수). 위에서부터 한 장씩 재생.
+#   순서를 바꾸거나, 같은 이미지를 여러 번 쓰거나, 장 수를 줄여도 된다.
+#   frames 의 번호는 "이 목록에서 몇 번째"(0 부터)다.
+#   없는 이미지 이름은 건너뛴다.
+#   F3 화면의 [kick_7] 처럼 대괄호 안이 지금 보이는 이미지 이름이다.
+#
+# ani_time = ani_frames 를 처음부터 끝까지 한 번 재생하는 시간 (초). 작을수록 빠르다.
+#   2장 이상이면 필수 (1장이면 필요 없음).
+#   idle / walk : 한 바퀴 시간 (계속 반복)
+#   공격        : 공격 전체 시간 (player 는 공격 속도 스킬 없는 x1.0 기준, 실제 초).
+#                 판정은 frames 의 장에 맞춰 켜지고 꺼진다.
+#   그 밖       : 한 번 재생하고 마지막 장에서 멈춘다. 상태가 끝나는 시점
+#                 (맞고 굳는 시간, 누워 있는 시간, 땅에 닿는 순간 등)은 바뀌지 않는다
+#                 → 상태가 먼저 끝나면 뒤쪽 장은 안 보인다.
+#
+# hitbox = 공격 판정 (공격 자세에만, 필수). 쓰지 않는 공격 자세에는 없어도 된다.
+#   단위 = 게임 좌표. 이미지 픽셀로는 2배 (offset 8 = 이미지에서 16 px).
+#   기준 = 발 밑 중심. 가로는 캐릭터가 바라보는 쪽이 + 방향.
+#   offset = 몸 중심에서 앞으로 이만큼 떨어진 곳부터 판정
+#   range  = 판정 길이 (offset ~ offset+range 구간)
+#   depth  = 위아래 라인 차이가 이 이하여야 맞는다
+#   height = 높이(점프) 차이가 이 이하여야 맞는다
+#   start_frame / end_frame = 판정이 켜지는 장 ~ 꺼지는 장 (둘 다 포함, ani_frames 의 0 번부터).
+#       start_frame: 4
+#       end_frame: 5
+#     한 동작에서 여러 번 때리려면 next 로 공격을 나눠 적는다 (예: kick_double → kick_double_step_2).
+#     F3 화면에 "punch_a f지금장/마지막장 hit 4-5" 처럼 표시된다.
+#
+# 확인: 디버그 빌드에서 F3 (또는 일시정지 메뉴) → 히트박스가 화면에 보인다.
+#   노랑 = 판정 전, 빨강 = 판정 중, 파랑 = 몸(맞는 쪽) 너비
+#   세운 상자 = 가로 판정 구간 × 높이 허용 / 바닥 상자 = 가로 판정 구간 × 깊이 허용
+# 고친 뒤: 데스크톱 훈련장의 "설정 다시 읽기"(F5) 또는 게임 다시 실행.
+
+walk: # 걷기 (src_2026-12/thug_walk.mp4 → 12장 = 두 걸음). 한 바퀴 시간, 계속 반복
+  # 영상의 반복 구간(24프레임, 1초)을 한 장씩 건너 뽑았다
+  ani_time: 0.8 # 초. 보폭(한 걸음 약 35)에 걷는 속도(90)를 맞춘 값. 발이 미끄러지면 조절
+  ani_frames:
+    - walk_11
+    - walk_0
+    - walk_1
+    - walk_2
+    - walk_3
+    - walk_4
+    - walk_5
+    - walk_6
+    - walk_7
+    - walk_8
+    - walk_9
+    - walk_10
+
+punch_a: # 공격: 펀치 (thugPunch). 준비 0.25초 → 뻗기 0.1초 → 타격 0.1초 → 거두기 0.35초
+  attack: # 공격 효과 (항목 설명은 player/_spec.yaml)
+    damage: 7
+    knockback: 50
+    hit_stun: 0.35
+    hit_stop: 0.05
+  # 같은 그림을 여러 번 써서 시간을 나눈다 (한 장 = 0.05초)
+  ani_time: 0.8 # 초. 공격 전체
+  ani_frames:
+    - punch_a_0
+    - punch_a_0
+    - punch_a_0
+    - punch_a_0
+    - punch_a_0
+    - punch_a_1
+    - punch_a_1
+    - punch_a_2
+    - punch_a_2
+    - punch_a_3
+    - punch_a_3
+    - punch_a_3
+    - punch_a_4
+    - punch_a_4
+    - punch_a_4
+    - punch_a_4
+  hitbox:
+    offset: 8
+    range: 30
+    depth: 18
+    height: 50
+    start_frame: 7 # 8·9번째 장(punch_a_2, 주먹이 뻗고 섬광) 동안 판정
+    end_frame: 8
+
+idle: # 서 있기. 한 바퀴(5장) 시간, 계속 반복
+  ani_time: 0.833 # 초. 5장 ÷ 초당 6장
+  ani_frames:
+    - idle_0
+    - idle_1
+    - idle_2
+    - idle_3
+    - idle_4
+
+jump_start: # 점프 시작
+  ani_frames:
+    - jump_start
+
+jump_rise: # 점프 상승
+  ani_frames:
+    - jump_rise
+
+jump_fall: # 점프 하강
+  ani_frames:
+    - jump_fall
+
+hurt: # 맞았을 때 움찔. 발은 제자리, 상체만 뒤로 젖혔다 돌아온다
+  ani_time: 0.3 # 초. 4장 ÷ 초당 약 13장 (맞고 굳는 시간은 공격마다 0.30~0.35초)
+  ani_frames:
+    - hurt_0 # 고개가 꺾이기 시작
+    - hurt_1 # 가장 많이 젖힘
+    - hurt_2 # 돌아옴
+    - hurt_3 # 자세 다시 잡음
+
+knockdown: # 날아가 쓰러짐: 공중 부분. 땅에 닿으면 lying 으로 넘어간다
+  ani_time: 0.2 # 초. 맞는 장 0.1초 → 공중 장에서 멈춤 (공중에 있는 시간: 띄우기 0.44~0.56초, 하단 발차기 약 0.21초)
+  ani_frames:
+    - knockdown_0 # 맞음 (불꽃)
+    - knockdown_1 # 뒤로 날아감
+
+get_up: # 쓰러진 뒤 일어나기. 앞 장(누움)은 lying 의 knockdown_4 와 같아서 뺐다
+  ani_time: 0.35 # 초. 4장 ÷ 초당 약 11장 (일어나는 상태 자체도 0.35초)
+  ani_frames:
+    - get_up_0 # 상체 일으킴
+    - get_up_1 # 무릎 꿇음
+    - get_up_2 # 웅크린 채 일어남
+    - get_up_3 # 자세 잡음
+
+lying: # 바닥에 부딪힌 뒤 누워 있기 · 쓰러진 채 패배. 한 번 재생하고 마지막 장에서 멈춘다
+  ani_time: 0.3 # 초. 3장 ÷ 초당 10장
+  ani_frames:
+    - knockdown_2 # 바닥에 부딪힘 (먼지)
+    - knockdown_3 # 튕김
+    - knockdown_4 # 누움
+
+punch_ready: # 펀치 준비 (이 캐릭터는 쓰지 않음)
+  ani_frames:
+    - punch_ready
+
+punch_b: # 펀치 2: 크게 휘두르는 훅 (thug_punch_b.mp4 → 14장. 게임에서는 아직 안 씀)
+  # 힘 모으기 0.3초 → 타격 0.15초 → 거두기 0.35초 (한 칸 = 0.05초)
+  ani_time: 0.8 # 초. 공격 전체
+  ani_frames:
+    - punch_b_0 # 몸을 뒤로 젖혀 힘 모음
+    - punch_b_1
+    - punch_b_2
+    - punch_b_3
+    - punch_b_4
+    - punch_b_5
+    - punch_b_6 # 크게 휘둘러 맞힘 (분홍 궤적)
+    - punch_b_7
+    - punch_b_8
+    - punch_b_9 # 팔이 몸 앞을 지나감
+    - punch_b_10
+    - punch_b_11 # 웅크린 채 자세로 돌아옴
+    - punch_b_12
+    - punch_b_13
+    - punch_b_13
+    - punch_b_13
+  hitbox:
+    offset: 8 # 몸 앞 8 ~ 38 (주먹 끝이 몸 중심에서 약 36)
+    range: 30
+    depth: 18
+    height: 50
+    start_frame: 6 # 휘두르는 punch_b_6 ~ punch_b_8
+    end_frame: 8
+
+uppercut: # 어퍼컷 자리: 높이 올려 차기 (thug_kick_upper.mp4 → 22장. 게임에서는 아직 안 씀)
+  # 힘 모으기 0.35초 → 올려 차기 0.3초 → 거두기 0.45초 (한 칸 = 0.05초)
+  # 영상처럼 차는 동안 몸이 앞으로 나갔다가 돌아온다 (그림만 움직이고 캐릭터 위치는 그대로)
+  ani_time: 1.1 # 초. 공격 전체
+  ani_frames:
+    - uppercut_0 # 몸을 낮춰 힘 모음
+    - uppercut_1
+    - uppercut_2
+    - uppercut_3
+    - uppercut_4
+    - uppercut_5
+    - uppercut_6
+    - uppercut_7 # 다리를 들어 올림
+    - uppercut_8
+    - uppercut_9 # 발이 가장 높이 (타격)
+    - uppercut_10
+    - uppercut_11
+    - uppercut_12
+    - uppercut_13 # 다리를 거둠
+    - uppercut_14
+    - uppercut_15
+    - uppercut_16
+    - uppercut_17
+    - uppercut_18
+    - uppercut_19 # 자세로 돌아옴
+    - uppercut_20
+    - uppercut_21
+  hitbox:
+    offset: 30 # 몸 앞 30 ~ 84 (발끝이 몸 중심에서 약 83)
+    range: 54
+    depth: 18
+    height: 50
+    start_frame: 8 # 다리가 올라가 가장 높이 찬 uppercut_8 ~ uppercut_11
+    end_frame: 11
+
+kick: # 발차기: 앞으로 뻗어 차기 (thug_kick.mp4 → 11장. 이 캐릭터는 아직 쓰지 않음 — 공격을 추가하면 이 값으로 동작)
+  # 무릎 올림 0.18초 → 휘두르기 0.06초 → 타격 0.18초 → 거두기 0.24초 (한 장 = 0.06초)
+  ani_time: 0.66 # 초. 공격 전체
+  ani_frames:
+    - kick_0 # 무릎을 들어 올림
+    - kick_1
+    - kick_2
+    - kick_3 # 다리를 휘두름
+    - kick_4 # 발이 뻗고 섬광 (타격)
+    - kick_5
+    - kick_6
+    - kick_7 # 다리를 거둠
+    - kick_8
+    - kick_9
+    - kick_10 # 자세로 돌아옴
+  hitbox:
+    offset: 30 # 몸 앞 30 ~ 74 (발끝이 몸 중심에서 약 73)
+    range: 44
+    depth: 18
+    height: 50
+    start_frame: 4 # 발이 다 뻗은 kick_4 ~ kick_6
+    end_frame: 6
+
+back_kick: # 뒤 공격: 돌아서지 않고 등 뒤로 주먹 (thug_punch_back.mp4 → 13장. 게임에서는 아직 안 씀)
+  # 몸 틀기 0.15초 → 타격 0.2초 → 뻗은 채 0.15초 → 거두기 0.3초 (한 칸 = 0.05초)
+  ani_time: 0.8 # 초. 공격 전체
+  ani_frames:
+    - back_kick_0 # 몸을 틀어 뒤를 봄
+    - back_kick_1
+    - back_kick_2
+    - back_kick_3 # 등 뒤로 주먹을 휘두름 (섬광)
+    - back_kick_4 # 주먹을 뻗은 채 (타격)
+    - back_kick_5
+    - back_kick_6
+    - back_kick_6
+    - back_kick_7
+    - back_kick_8
+    - back_kick_9 # 주먹을 거둠 (섬광)
+    - back_kick_10
+    - back_kick_11
+    - back_kick_12 # 자세로 돌아옴
+    - back_kick_12
+    - back_kick_12
+  hitbox:
+    offset: 8 # 등 뒤 8 ~ 40 (주먹 끝이 몸 중심에서 약 39)
+    range: 32
+    depth: 18
+    height: 50
+    start_frame: 3 # 휘둘러 뻗은 back_kick_3 ~ back_kick_6
+    end_frame: 6
+
+sweep: # 하단 발차기 (thug_crouch_kick.mp4 → 23장. 게임에서는 아직 안 씀)
+  # 앉기 0.25초 → 몸 돌리기 0.15초 → 다리 뻗기 0.3초 → 일어서기 0.45초 (한 칸 = 0.05초)
+  ani_time: 1.15 # 초. 공격 전체
+  ani_frames:
+    - sweep_0 # 서 있는 자세
+    - sweep_1
+    - sweep_2
+    - sweep_3 # 앉음
+    - sweep_4
+    - sweep_5
+    - sweep_6 # 몸을 돌림
+    - sweep_7
+    - sweep_8 # 다리를 뻗음 (타격)
+    - sweep_9
+    - sweep_10
+    - sweep_11
+    - sweep_12 # 다리를 거둠
+    - sweep_13
+    - sweep_14
+    - sweep_15 # 웅크린 채
+    - sweep_16
+    - sweep_17
+    - sweep_18
+    - sweep_19
+    - sweep_20
+    - sweep_21
+    - sweep_22 # 자세로 돌아옴
+  hitbox:
+    offset: 8 # 발끝이 몸 중심에서 약 76 (이미지 153 px)
+    range: 68
+    depth: 20
+    height: 20 # 낮은 발차기
+    start_frame: 8 # 다리를 뻗은 sweep_8 ~ sweep_12
+    end_frame: 12
+
+dodge: # 회피 (이 캐릭터는 쓰지 않음)
+  ani_frames:
+    - get_up_2
+
+service: # 서비스 포즈: 손짓으로 도발 (thug_service_pose.mp4 → 23장. 게임에서는 아직 안 씀)
+  ani_time: 1.5 # 초. 영상 길이 그대로. 한 번 재생하고 마지막 장에서 멈춤
+  ani_frames:
+    - service_0
+    - service_1
+    - service_2
+    - service_3
+    - service_4
+    - service_5
+    - service_6
+    - service_7
+    - service_8
+    - service_9
+    - service_10
+    - service_11
+    - service_12
+    - service_13
+    - service_14
+    - service_15
+    - service_16
+    - service_17
+    - service_18
+    - service_19
+    - service_20
+    - service_21
+    - service_22

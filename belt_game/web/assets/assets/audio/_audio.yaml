@@ -1,0 +1,49 @@
+# 사운드
+# assets\audio\_audio.yaml
+#
+# 쓰는 법 (세 가지 다 된다)
+#   별칭: 파일.wav                 → 볼륨 1 (최대)
+#   별칭:
+#     file: 파일.wav
+#     volume: 0.5                  → 소리마다 볼륨 (0 ~ 1)
+#   별칭:
+#     file: [파일1.wav, 파일2.wav] → 재생할 때마다 둘 중 하나를 무작위로
+#     volume: 0.4
+click: click_ui_menu_button_click_24.wav
+# 취소 / 뒤로 / 닫기
+back: back_SFX_UI_Click_Crispy_Open_1.wav
+# 메뉴 커서 이동
+cursor: cursormove_SFX_UI_Button_Click_Select_1.wav
+# 기술 강화
+upgrade: upgrade_SFX_UI_Bonus_Rich_1.wav
+# 동전 줍기 (전용 소리가 생기면 바꿔 주세요)
+coin: cursormove_SFX_UI_Button_Click_Select_1.wav
+# 기술 강화 초기화 (훈련장)
+reset_upgrade: remove_SFX_Nail_Remove_1.wav
+
+# 맞았을때 / hit 가 맞았을때 기본소리
+hit: hitkick_punch_low_deep_impact_10.wav
+hit_kick: hitkick_punch_low_deep_impact_10.wav
+hit_kick2: hitkick2_punch_low_deep_impact_09.wav
+hit_punch: hitpunch_punch_low_deep_impact_08.wav
+hit_punch2: hitpunch2_punch_low_deep_impact_07.wav
+
+# 캐릭터 목소리: <캐릭터>_hit = 맞았을 때 / <캐릭터>_dead = 쓰러질 때 (체력 0 이 되는 공격)
+# <캐릭터> 는 assets/images/fighters 의 폴더 이름
+player_hit: player_hit_voice.wav
+player_dead: player_dead_voice.wav
+thug_hit: thug_hit_voice_male_c_hurt_pain_07.wav
+thug_dead: thug_dead_voice_male_c_growl_03.wav
+brute_hit: brute_hit_voice_male_c_hurt_pain_04.wav
+brute_dead: brute_dead_voice_male_c_growl_02.wav
+
+# 발자국: <캐릭터>_footstep = 걸을 때 한 걸음마다 (걷기 한 바퀴 = 두 걸음). 파일 중 하나를 무작위로
+player_footstep:
+  file: [player_footstep_0_footstep_wood_walk_07.wav, player_footstep_0_footstep_wood_walk_12.wav]
+  volume: 0.5
+thug_footstep:
+  file: [thug_footstep_0_footstep_wood_walk_15.wav, thug_footstep_1_footstep_wood_walk_16.wav]
+  volume: 0.4
+brute_footstep:
+  file: [brute_footstop_0_footstep_wood_walk_17.wav, brute_footstop_1_footstep_wood_walk_18.wav]
+  volume: 0.5
