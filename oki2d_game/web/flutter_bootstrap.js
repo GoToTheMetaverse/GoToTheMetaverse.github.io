@@ -40,8 +40,50 @@ if (!window._flutter) {
 }
 _flutter.buildConfig = {"engineRevision":"deb287481e3ce9468f3434937ced4240a70539ca","wasmHashes":{"canvaskit.wasm":"fbed517a43e82452404446683f00f2e876d835aed84410695759e67b6bb01cd3","chromium/canvaskit.wasm":"ae8ff1d858140f7b1300ced3fa89fb8c9dce0a400a0f4f1e11f6dcfb3315fdcf","skwasm.wasm":"e540fd5e8303b7b68ec2718cb49e9c421f8ade3075b15e02a7059a62654df9a1","skwasm_heavy.wasm":"565f5cc1cca6ab120f11934b105f01fec4b58b480c82e0889dca93af8e6f8635","webparagraph/canvaskit.wasm":"0ce1b05082efdc8529550e8a01f6ff0593972d55525035010e26f5600aa9f254","wimp.wasm":"e924eaafd801d41e017d178f3fd5cf8a417f641fe35c9ed34a4e1d7582283e0c"},"builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}]};
 
-_flutter.loader.load({
-  serviceWorkerSettings: {
-    serviceWorkerVersion: "4140199081" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
+
+// 로딩 화면 1단계: 엔진(main.dart.js, 렌더러) 받는 동안.
+// 바이트 단위 진행률은 알 수 없어서 단계별로 채우고, 사이에는 천천히 다가간다.
+// 0~30% 를 맡고, 30% 부터는 게임(lib/ui/loading_view.dart)이 실제 에셋 진행률로 이어 받는다.
+(function () {
+  const fill = document.getElementById('loading-fill');
+  const label = document.getElementById('loading-percent');
+  let shown = 0;
+  let target = 22; // 엔진을 받는 동안 다가갈 값
+  let timer = setInterval(function () {
+    shown += (target - shown) * 0.04;
+    draw();
+  }, 30);
+
+  function draw() {
+    if (fill) fill.style.width = shown.toFixed(1) + '%';
+    if (label) label.textContent = Math.floor(shown) + '%';
   }
-});
+
+  function reach(p) {
+    target = Math.max(target, p);
+    shown = Math.max(shown, p - 4);
+    draw();
+  }
+
+  function done() {
+    clearInterval(timer);
+    shown = 30;
+    draw();
+    const el = document.getElementById('loading');
+    if (!el) return;
+    el.style.opacity = '0';
+    setTimeout(function () { el.remove(); }, 250);
+  }
+
+  _flutter.loader.load({
+    onEntrypointLoaded: async function (engineInitializer) {
+      reach(24);
+      target = 28;
+      const appRunner = await engineInitializer.initializeEngine();
+      reach(30);
+      await appRunner.runApp();
+      // 첫 화면이 그려질 틈을 조금 준 뒤 HTML 로딩 화면을 걷어낸다
+      setTimeout(done, 100);
+    },
+  });
+})();
