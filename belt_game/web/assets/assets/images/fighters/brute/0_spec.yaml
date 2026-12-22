@@ -1,4 +1,4 @@
-# assets\images\fighters/brute/_spec.yaml
+# assets\images\fighters/brute/0_spec.yaml
 # brute 애니메이션·히트박스 설정. 게임은 이 파일의 값으로만 동작한다 (코드에 기본값 없음).
 #
 # 키 = 애니메이션 이름 (자세 이름. punch_a, kick, idle ...)
@@ -28,7 +28,7 @@
 #   offset = 몸 중심에서 앞으로 이만큼 떨어진 곳부터 판정
 #   range  = 판정 길이 (offset ~ offset+range 구간)
 #   depth  = 위아래 라인 차이가 이 이하여야 맞는다
-#   bottom / top = 판정 높이 구간. 발 밑에서 위로 bottom ~ top 사이에 판정이 있다 (항목 설명은 player/_spec.yaml)
+#   bottom / top = 판정 높이 구간. 발 밑에서 위로 bottom ~ top 사이에 판정이 있다 (항목 설명은 player/0_spec.yaml)
 #   height = (bottom / top 이 없을 때만) 높이(점프) 차이가 이 이하여야 맞는다
 #   start_frame / end_frame = 판정이 켜지는 장 ~ 꺼지는 장 (둘 다 포함, ani_frames 의 0 번부터).
 #       start_frame: 4
@@ -64,7 +64,7 @@ walk: # 걷기 (brute_walk.mp4). 한 바퀴(16장) 시간, 계속 반복
 kick: # 공격: 앞차기 (bruteSlam, 게임에서 쓰는 공격). brute_kick.mp4 → punch_b 12장
   # 앞 두 장을 여러 번 써서 힘 모으는 시간을 늘린다 (한 칸 ≈ 0.065초)
   # 준비 0.45초 → 발 뻗기(판정) 0.2초 → 거두기 0.45초
-  attack: # 공격 효과 (항목 설명은 player/_spec.yaml)
+  attack: # 공격 효과 (항목 설명은 player/0_spec.yaml)
     damage: 15
     knockback: 150
     hit_stun: 0.3

@@ -1,5 +1,5 @@
 # 사운드
-# assets\audio\_audio.yaml
+# assets\audio\0_audio.yaml
 #
 # 쓰는 법 (세 가지 다 된다)
 #   별칭: 파일.wav                 → 볼륨 1 (최대)

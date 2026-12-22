@@ -1,4 +1,4 @@
-# assets\images\fighters/thug/_spec.yaml
+# assets\images\fighters/thug/0_spec.yaml
 # thug 애니메이션·히트박스 설정. 게임은 이 파일의 값으로만 동작한다 (코드에 기본값 없음).
 #
 # 키 = 애니메이션 이름 (자세 이름. punch_a, kick, idle ...)
@@ -58,7 +58,7 @@ walk: # 걷기 (src_2026-12/thug_walk.mp4 → 12장 = 두 걸음). 한 바퀴 �
     - walk_10
 
 punch_a: # 공격: 펀치 (thugPunch). 준비 0.25초 → 뻗기 0.1초 → 타격 0.1초 → 거두기 0.35초
-  attack: # 공격 효과 (항목 설명은 player/_spec.yaml)
+  attack: # 공격 효과 (항목 설명은 player/0_spec.yaml)
     damage: 7
     knockback: 50
     hit_stun: 0.35
