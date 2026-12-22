@@ -23,6 +23,9 @@ reset_upgrade: remove_SFX_Nail_Remove_1.wav
 
 # 맞았을때 / hit 가 맞았을때 기본소리
 hit: hitkick_punch_low_deep_impact_10.wav
+
+# 스태미나가 모자라 기술이 나가지 않을 때 경고음
+st_insufficient: st_insufficient_alarm_siren_warning_01.mp3
 hit_kick: hitkick_punch_low_deep_impact_10.wav
 hit_kick2: hitkick2_punch_low_deep_impact_09.wav
 hit_punch: hitpunch_punch_low_deep_impact_08.wav
