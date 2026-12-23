@@ -26,6 +26,10 @@ hit: hitkick_punch_low_deep_impact_10.wav
 
 # 스태미나가 모자라 기술이 나가지 않을 때 경고음
 st_insufficient: st_insufficient_alarm_siren_warning_01.mp3
+
+# 시간 지연이 걸릴 때 (1단계 기본 효과, 시간 지연 회로)
+slow_time: slow_time_ping_collect_item_hurry_out_of_time_01.mp3
+
 hit_kick: hitkick_punch_low_deep_impact_10.wav
 hit_kick2: hitkick2_punch_low_deep_impact_09.wav
 hit_punch: hitpunch_punch_low_deep_impact_08.wav
