@@ -1,79 +1,47 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="theme-color" content="#000000" />
+    <title>Oki 2D</title>
+    <link rel="icon" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./icons/Icon-192.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <script type="module" crossorigin src="./assets/index-FDfx9y9j.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-kH3UkLGg.css">
+  </head>
+  <body>
+    <canvas id="game"></canvas>
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+    <nav id="social">
+      <a href="https://www.youtube.com/@932-" target="_blank" rel="noopener" title="YouTube">
+        <img src="./assets/app_icon-DfAhFrLl.jpg" alt="YouTube" />
+      </a>
+      <a href="https://chzzk.naver.com/ee17c0d0dda365119d32768e645caf3e" target="_blank" rel="noopener" title="치지직">
+        <img src="./assets/chzz_icon-DtDXIxoJ.png" alt="치지직" />
+      </a>
+    </nav>
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+    <div id="touch" hidden>
+      <button data-key="left" aria-label="왼쪽"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7" /></svg></button>
+      <div>
+        <button data-key="up" aria-label="위"><svg viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7" /></svg></button>
+        <button data-key="down" aria-label="아래"><svg viewBox="0 0 24 24"><path d="M12 5v14m7-7-7 7-7-7" /></svg></button>
+      </div>
+      <button data-key="right" aria-label="오른쪽"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></button>
+      <button data-key="interact" aria-label="상호작용">
+        <svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-7.5v-1a1.5 1.5 0 0 1 3 0V12m0-6.5a1.5 1.5 0 0 1 3 0V12m0-3.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.5a7 7 0 0 1-5.5-2.7L4 15.2a1.6 1.6 0 0 1 2.4-2.1L8 14.500" /></svg>
+      </button>
+    </div>
 
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/oki2d_game/web/">
+    <div id="loading">
+      <div>LOADING</div>
+      <div id="loading-bar"><div id="loading-fill"></div></div>
+      <div id="loading-percent">0%</div>
+    </div>
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="oki_2d_game">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>Oki 2D</title>
-  <link rel="manifest" href="manifest.json">
-  <!-- 로딩 화면 (lib/ui/loading_view.dart 와 같은 모양) -->
-  <style>
-    html, body { margin: 0; height: 100%; background: #000; }
-    #loading {
-      position: fixed; inset: 0; z-index: 10;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: #000; transition: opacity 0.25s;
-      font-family: system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
-    }
-    #loading-title { color: #f3e3cf; font-size: 15px; letter-spacing: 2px; margin-bottom: 14px; }
-    #loading-bar { width: 240px; height: 6px; border-radius: 3px; background: #2b2420; overflow: hidden; }
-    #loading-fill { width: 0; height: 100%; border-radius: 3px; background: #e8b07a; }
-    #loading-percent { color: #9a8b7c; font-size: 12px; margin-top: 10px; }
-  </style>
-</head>
-<body>
-  <div id="loading">
-    <div id="loading-title">LOADING</div>
-    <div id="loading-bar"><div id="loading-fill"></div></div>
-    <div id="loading-percent">0%</div>
-  </div>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script>
-    // 폰(안드로이드 크롬 등)에서 처음 터치하면 전체 화면 + 가로 고정.
-    // 브라우저가 사용자 터치 안에서만 허락하므로 첫 터치 때 요청한다. 지원 안 하면 조용히 넘어감.
-    document.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'touch') return;
-      var el = document.documentElement;
-      if (document.fullscreenElement || !el.requestFullscreen) return;
-      el.requestFullscreen({ navigationUI: 'hide' }).then(function () {
-        if (screen.orientation && screen.orientation.lock) {
-          screen.orientation.lock('landscape').catch(function () {});
-        }
-      }).catch(function () {});
-    }, { capture: true });
-  </script>
-  <script src="flutter_bootstrap.js" async></script>
-</body>
+  </body>
 </html>
